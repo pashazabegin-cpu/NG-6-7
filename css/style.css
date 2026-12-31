@@ -286,3 +286,16 @@ a{color:var(--navy)}
 .tg svg{position:absolute;inset:0;transform:rotate(-90deg)}.tg circle{fill:none;stroke:#ffe84a;stroke-width:2.4;stroke-dasharray:100;stroke-dashoffset:100}
 .tg:focus-visible{outline:none}.tg.bye{animation:tg .24s ease-in reverse forwards}@keyframes tg{from{transform:scale(.12);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tg,.tg.bye{animation:none}}
+/* финал: кусок концерта под цитатой */
+.vid iframe{border:0}.loop .scr{aspect-ratio:16/9}.loop .scr iframe{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.compact .fin .btns{flex-wrap:nowrap;gap:6px}.compact .fin .btns .b{flex:1;min-width:0;padding-left:.3em;padding-right:.3em;white-space:nowrap}.loop .link{aspect-ratio:auto;height:100%}
+.words.mosh .word img{animation:mosh .9s cubic-bezier(.35,0,.2,1) infinite}.words.mosh .word:nth-child(2n) img{animation-delay:-.45s}
+@keyframes mosh{0%,100%{transform:translateY(-9px) rotate(-1.4deg)}50%{transform:translateY(15px) rotate(1.4deg) scale(1.05,.94)}}
+.tip{position:absolute;right:16px;bottom:18px;z-index:30;background:#ffffe1;border:2px solid #000;border-radius:8px;padding:12px 18px;font:700 clamp(16px,1.3vw,24px)/1.2 Px98,Tahoma,sans-serif;box-shadow:4px 5px 0 rgba(0,0,0,.35);cursor:pointer;animation:win .25s steps(4)}
+.tip::after{content:"";position:absolute;right:62px;bottom:-13px;width:20px;height:20px;background:#ffffe1;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.duo{order:3;display:flex;gap:6px;align-items:stretch;justify-content:center;width:100%;flex:none;margin:auto}
+.compact .words~.duo{margin-top:calc(34*var(--k))}
+.compact .duo .hero.sm{position:relative;right:auto;top:auto!important;width:calc(min(38vw,20vh)*var(--mf,1))!important;margin:0;flex:none}
+.compact .duo .win.loop.flow{position:relative;left:auto!important;bottom:auto;order:0;flex:1;width:auto!important;min-width:0;max-width:62vw;display:flex;flex-direction:column}
+.compact .duo .loop .body{flex:1;min-height:0;padding:3px}.compact .duo .loop .scr{aspect-ratio:auto;height:100%;min-height:118px;padding:0}.duo .loop .link{padding:6px;gap:6px;font-size:13px}
+@media (orientation:landscape){.compact .words~.duo{margin:0}.compact .duo{position:absolute;right:8px;top:6px;width:40%}.compact .duo .hero.sm{width:min(15vw,34vh)!important}}

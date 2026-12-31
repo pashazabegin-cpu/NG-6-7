@@ -40,3 +40,27 @@ function openVideo(S,v,n=0){
  const s=$('.scr',w);w.plain=()=>{s.innerHTML=`<div class="link" style="background-image:url(${A(`img/${S.c.img}.webp`)})"><p>${name}</p><a class="b def" href="${url}" target="_blank" rel="noopener">Смотреть на YouTube</a></div>`};
  if(NOFRAME||location.protocol==='file:')w.plain();else s.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${name}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
  return w}
+
+/* Кусок ролика по кругу. Официальный плеер YouTube слушает команды, поэтому в конце куска возвращаем его к началу.
+   L: [[id, с, по, фраза, удар], запасной ролик…] — секунды ролика. o.hit() в момент фразы, o.drop(да/нет), пока идёт брейкдаун */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let ytApi=null;const ytReady=()=>ytApi||(ytApi=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=no;document.head.append(s);setTimeout(no,8000)}));
+function openLoop(S,L,o){
+ const w=S.win({i:'play',...o,cls:'vid loop '+(o.cls||''),html:'<div class="scr"></div>'}),s=$('.scr',w);let n=0,pl=null,sung=0,auto=0,tip=null;
+ w.plain=()=>{pl=null;s.innerHTML=`<div class="link" style="background-image:url(${A(`img/${o.bg}.webp`)})"><p>${o.name}</p><a class="b def" href="https://www.youtube.com/watch?v=${L[n][0]}&t=${L[n][1]|0}s" target="_blank" rel="noopener">Смотреть на YouTube</a></div>`};
+ // управлять плеером не дали: остаётся обычное окно с того же места
+ const simple=()=>{if(w.gone||S.dead)return;if(NOFRAME||location.protocol==='file:')return w.plain();s.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${L[n][0]}?start=${L[n][1]|0}&rel=0&playsinline=1${IOS?'':'&autoplay=1'}" title="${o.name}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
+ const start=()=>{const box=el('<div></div>');s.replaceChildren(box);pl=null;const p=new YT.Player(box,{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:L[n][0],playerVars:{autoplay:IOS?0:1,start:L[n][1]|0,playsinline:1,rel:0,origin:location.origin},events:{
+  // на айфоне звук разрешён только после нажатия на сам плеер; если звук не пустил компьютер, крутим молча и предлагаем включить
+  onReady(){pl=p;if(IOS)return;p.playVideo();S.later(()=>{if(pl!==p||w.gone||COMPACT)return;const q=p.getPlayerState();if(q===1||q===3)return;p.mute();p.playVideo();tip=el('<button class="tip">Звук выключен. Врубить?</button>');tip.onclick=()=>sound(true);S.el.append(tip)},2000)},
+  onError(){if(w.gone||S.dead)return;if(++n<L.length)start();else{n=0;w.plain()}}}})};
+ ytReady().then(()=>w.gone||S.dead||start(),simple);
+ S.onsound=v=>{if(!pl||w.gone)return;if(v){pl.unMute();if(tip){tip.remove();tip=null}}else{auto=0;pl.mute()}};
+ S.off.push(()=>auto&&sound(false));
+ S.every(h=>{if(w.gone){clearInterval(h);o.drop&&o.drop(false);tip&&tip.remove();return}
+  if(!pl||!pl.getCurrentTime)return;const[,a,b,f,d]=L[n],t=pl.getCurrentTime(),on=pl.getPlayerState()===1;
+  if(on&&!Snd.on&&!pl.isMuted()&&!w.heard){w.heard=1;auto=1;sound(true)}
+  if(t>=b&&t<b+3)pl.seekTo(a,true);
+  if(t<f-.5||t>f+2)sung=0;else if(on&&t>=f&&!sung){sung=1;o.hit&&o.hit()}
+  o.drop&&o.drop(on&&t>=d&&t<b)},80);
+ return w}
