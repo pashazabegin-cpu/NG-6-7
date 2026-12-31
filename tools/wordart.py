@@ -88,15 +88,16 @@ def wa(id,text,sty,W,H,font='osw',warp='flat',flame=False):
 def label(id,t,k=57,h=92): wa(id,t,'sticker',len(t)*k,h)
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True)
-    for id,t in dict(m_jan='ЯНВАРЬ',m_feb='ФЕВРАЛЬ',m_mar='МАРТ',m_apr='АПРЕЛЬ',m_may='МАЙ',m_may2='ТОЖЕ МАЙ',m_may3='ВСЁ ЕЩЁ МАЙ',m_jun='ИЮНЬ',m_jul='ИЮЛЬ',m_jul2='ТОЖЕ ИЮЛЬ',m_aug='АВГУСТ',m_aug2='ТОЖЕ АВГУСТ',m_aug3='ВСЁ ЕЩЁ АВГУСТ',m_sep='СЕНТЯБРЬ',m_sep2='ТОЖЕ СЕНТЯБРЬ',m_sep3='ВСЁ ЕЩЁ СЕНТЯБРЬ',m_oct='ОКТЯБРЬ',m_nov='НОЯБРЬ',m_nov2='ТОЖЕ НОЯБРЬ',m_dec='ДЕКАБРЬ',m_beer='ЛИЧНЫЙ РЕКОРД').items(): label(id,t)
+    for id,t in dict(m_jan='ЯНВАРЬ',m_feb='ФЕВРАЛЬ',m_apr='АПРЕЛЬ',m_may='МАЙ',m_may2='ТОЖЕ МАЙ',m_jun='ИЮНЬ',m_jul='ИЮЛЬ',m_jul2='ТОЖЕ ИЮЛЬ',m_aug='АВГУСТ',m_aug2='ТОЖЕ АВГУСТ',m_aug3='ВСЁ ЕЩЁ АВГУСТ',m_sep='СЕНТЯБРЬ',m_sep2='ТОЖЕ СЕНТЯБРЬ',m_sep3='ВСЁ ЕЩЁ СЕНТЯБРЬ',m_oct='ОКТЯБРЬ',m_nov='НОЯБРЬ',m_nov2='ТОЖЕ НОЯБРЬ',m_dec='ДЕКАБРЬ',m_dec2='ТОЖЕ ДЕКАБРЬ',m_beer='ЛИЧНЫЙ РЕКОРД').items(): label(id,t)
+    label('sw1','ПЕРВОЕ КУПАНИЕ',42,82);label('pz1','ПЕРВАЯ ПИЦЦА',36,64)
     A=True
     for r in [
      ('in1','ЭТО МОЯ','blue',620,165,'osw','rise'),('in2','ПРЕЗЕНТАЦИЯ','fire',990,205,'osw','arch',A),('in3','ПРО 2026 ГОД','chrome',950,165,'osw','wave'),
      ('jan1','УЙТИ','blue',600,215,'osw','arch'),('jan2','В ИТАЛИЮ','fire',800,225,'osw','arch',A),
      ('feb1','ВОЗЬМИ','blue',540,175,'osw','rise'),('feb2','ГРАДУСНИК,','fire',740,180),('feb3','ДЕТКА','chrome',400,205,'osw','rise'),
-     ('mar1','МОЖНО,','blue',800,250,'osw','wave'),('mar2','А ЗАЧЕМ?','fire',850,230,'osw','arch',A),
+     
      ('apr1','МУСЯ,','chrome',560,225,'osw','rise'),('apr2','ЭТО ТЫ?','fire',610,215,'osw','arch',A),
-     ('n6','6','chrome',310,420,'russo'),('n7','7','purple',310,420),('may1','ЧЕРЕМША','fire',840,165),
+     
      ('ni1','НИЦЦА:','chrome',760,215,'osw','rise'),('ni2','38 И','fire',400,205),('ni6','6','blue',150,245,'russo'),('ni7','7','purple',150,245),
      ('li1','СКРЕСТИТЬ','purple',820,185,'osw','rise'),('li2','ЛЬВА','fire',490,215),('li3','С ОБЛАКОМ','blue',760,195,'osw','wave'),
      ('jun1','ЗАСОСАЛО','blue',630,150,'osw','wave'),('jun2','НА LINKIN PARK','fire',990,130),
@@ -110,6 +111,7 @@ if __name__=='__main__':
      ('oct1','Я НАШЁЛ','blue',610,230,'osw','wave'),('oct2','РАБОТУ','fire',600,225,'osw','arch',A),
      ('an1','АНЯ И РОМА','fire',970,150),('an2','ПРИЕХАЛИ','blue',930,138),
      ('nov1','ВЫПУСТИТЬ','blue',890,195,'osw','wave'),('nov2','GTA','chrome',570,235,'osw','rise'),('nov3','РАНЬШЕ GTA','sticker',920,130,'rub'),
+     ('de1','РАБОТАЕМ','blue',760,190,'osw','wave'),('de2','И ОТМЕЧАЕМ','chrome',740,155,'osw','rise'),('de3','НОВЫЙ ГОД!','fire',780,205,'osw','arch',A),
      ('dec1','НЕ ОТДАТЬ','blue',560,130),('dec2','ПАТТИНСОНУ','fire',720,135),('dec3','РАБОТУ','chrome',430,150,'osw','rise'),
      ('it1','В ИТОГЕ','chrome',640,185,'osw','bulge'),('it2','ВСЁ ХОРОШО','fire',940,215,'osw','arch',A),
      ('be1','ПИВОСОС','fire',880,175),('be2','ГОДА','chrome',410,215,'osw','rise'),

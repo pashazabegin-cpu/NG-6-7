@@ -186,3 +186,63 @@ for n,t in(('cur-arrow',ARROW),('cur-hand',HAND)):
     im.resize((im.width*2,im.height*2),Image.NEAREST).save(os.path.join(OUT,n+'.png'))
 if __name__=='__main__':
     fs=sorted(f for f in os.listdir(OUT) if f.endswith('.png') and not f.startswith('cur'));print(len(fs))
+# большое тамагочи: экран рисует js/gags.js
+i=I('tamabig',72,84);i.ell(3,5,68,82,'J','K').ell(6,8,65,79,'#6FC0F7')
+for y in range(84):
+    for x in range(72):
+        if i.im.getpixel((x,y))[:3]==(0x6F,0xC0,0xF7) and (x-26)**2+(y-34)**2>1150 and (x+y)%2: i.im.putpixel((x,y),(0x2A,0x6F,0xE0,255))
+i.arc(9,12,60,74,185,250,'W',2).ell(26,1,45,12,'B','K').line([(30,4),(38,3)],'C',2)
+i.d.rounded_rectangle([12,24,59,57],5,fill=P['W'],outline=P['K']);i.d.rounded_rectangle([14,26,57,55],4,fill=P['L'],outline=P['D']);i.rect(18,29,53,53,'#C6DDB8','S')
+for x in(22,35,48): i.ell(x-4,63,x+4,71,'K').ell(x-3,62,x+3,68,'B').px([(x-1,64)],'C')
+i.save(6)
+# инструменты Paint: 16 картинок 16×16 в одну полосу
+t=I('tools',256,16);X=lambda k,*p:[(k*16+a,b) for a,b in p]
+t.poly(X(0,(8,1),(10,6),(15,6),(11,9),(13,14),(8,11),(3,14),(5,9),(1,6),(6,6)),None);t.d.line(X(0,(8,1),(10,6),(15,6),(11,9),(13,14),(8,11),(3,14),(5,9),(1,6),(6,6),(8,1)),fill=P['K']);t.dith('K','W',1,(0,0,15,15))
+t.rect(18,3,29,12,None,'K').dith('K','W',1,(16,0,31,15))
+t.poly(X(2,(2,11),(8,4),(14,4),(8,11)),'Y','K').poly(X(2,(2,11),(8,11),(8,14),(2,14)),'E','K').line(X(2,(8,14),(14,7),(14,4)),'K')
+t.poly(X(3,(3,7),(8,2),(13,8),(7,13)),'S','K').line(X(3,(5,7),(10,8)),'C').poly(X(3,(2,8),(4,8),(3,14),(1,14)),'C','T').arc(54,0,60,7,180,0,'K')
+t.line(X(4,(3,13),(9,7)),'K',3).line(X(4,(3,13),(9,7)),'C',1).line(X(4,(8,4),(12,8)),'K',2).poly(X(4,(9,4),(12,1),(15,4),(12,7)),'S','K')
+t.ell(82,2,91,11,'J','K').line(X(5,(10,10),(14,14)),'B',3).px(X(5,(4,5),(5,4)),'W')
+t.poly(X(6,(3,13),(4,9),(11,2),(14,5),(7,12)),'Y','K').poly(X(6,(11,2),(12,1),(15,4),(14,5)),'R','K').px(X(6,(3,13),(4,12)),'K')
+t.rect(118,1,121,6,'H','K').rect(116,7,123,10,'L','K').rect(116,10,123,14,'Y','K').line(X(7,(6,11),(6,13)),'O').line(X(7,(9,11),(9,13)),'O')
+t.poly(X(8,(7,6),(11,3),(15,9),(11,12)),'B','K').line(X(8,(8,4),(6,5)),'K',2)
+for a,b in((1,2),(3,4),(1,6),(4,7),(2,9),(5,2),(0,4),(4,10)): t.px(X(8,(a,b)),'B')
+t.line(X(9,(3,13),(8,2),(13,13)),'K',2).line(X(9,(5,9),(11,9)),'K',1)
+t.line(X(10,(2,3),(13,13)),'K',1);t.d.arc([176+4,1,176+12,8],90,300,fill=P['K']);t.d.arc([176+4,7,176+12,14],270,120,fill=P['K'])
+t.rect(194,4,205,12,'L','K');t.poly(X(13,(2,13),(2,8),(7,8),(5,3),(13,3),(9,8),(13,13)),'L','K');t.ell(226,4,237,12,'L','K');t.d.rounded_rectangle([242,4,253,12],3,fill=P['L'],outline=P['K']);t.save(3)
+# пингвин, который уходит по нижнему краю
+WALK=["""......XXXX....
+.....XXXXXX...
+.....XXXWXX...
+.....XXXXXAAA.
+.....XXXXXX...
+....XXXWWWX...
+...XXXWWWWWX..
+...XXXWWWWWX..
+..XXXXWWWWWX..
+..XXXXWWWWWX..
+..XXXXWWWWWX..
+...XXXWWWWX...
+.XXXXXWWWX....
+....A....A....
+....AA...AAA..""","""......XXXX....
+.....XXXXXX...
+.....XXXWXX...
+.....XXXXXAAA.
+.....XXXXXX...
+....XXXWWWX...
+...XXXWWWWWX..
+..XXXXWWWWWX..
+.XXXXXWWWWWX..
+..XXXXWWWWWX..
+..XXXXWWWWWX..
+...XXXWWWWX...
+.XXXXXWWWX....
+......AA......
+.....AAAA....."""]
+im=Image.new('RGBA',(28,15),(0,0,0,0))
+for k,fr in enumerate(WALK):
+    for y,l in enumerate(fr.split('\n')):
+        for x,ch in enumerate(l):
+            if ch!='.': c={'X':'#15151F','W':'#FFFFFF','A':'#FF8A1E'}[ch];im.putpixel((x+k*14,y),tuple(int(c[q:q+2],16) for q in(1,3,5))+(255,))
+im.resize((28*6,15*6),Image.NEAREST).save(os.path.join(OUT,'walk.png'))

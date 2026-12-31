@@ -27,7 +27,7 @@ function openWin(S,o){
  w.addEventListener('pointerdown',()=>w.front(),true);
  const W=o.w||520;w.style.width=W/24+'em';S.stage.append(w);
  if(COMPACT&&!o.flow){const R=S.stage.getBoundingClientRect(),r=()=>{const n=$$('.win:not(.cap):not(.shut)',S.el).indexOf(w)%5;w.style.left=clamp((R.width-w.offsetWidth)/2+(o.fan?n*9-14:0),2,999)+'px';w.style.top=clamp((R.height-w.offsetHeight)*(o.cy??.45)+(o.fan?n*16-20:0),4,9999)+'px'};r();$$('img',w).forEach(m=>m.complete||m.addEventListener('load',r))}
- else if(!COMPACT){w.style.left=(o.x??(1920-W)/2)+'px';w.style.top=(o.y??300)+'px'}
+ else if(!COMPACT){w.style.left=(o.x??(1920-W)/2)+'px';w.style.top=(o.y??300)*(1+E)+'px'}
  drag($('header',w),w);w.front();if(!o.quiet)Snd.open();return w}
 
 /* Мем-видео в окне проигрывателя. Там, где чужие плееры запрещены, показываем ссылку */
