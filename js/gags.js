@@ -231,17 +231,19 @@ GAGS.beer=S=>{
 
 /* Финал: отсчёт до 2027 и салют */
 GAGS.final=S=>{
- // тот самый кусок: фраза, которую орёт весь опен-эйр, и брейкдаун сразу после неё. Второй ролик запасной, если первый где-то закрыт
- const TRACK=[['sDAsySp2UgQ',199.2,220.9,203,206.5],['My8MdmayeWs',162.4,187.2,166.3,170.2]],W4=()=>$$('.word',S.words);
- const track=()=>openLoop(S,TRACK,{t:'The Ghost Inside — Mercy.avi',name:'The Ghost Inside, «Mercy»',bg:'me_final',x:90,y:728,w:556,close:COMPACT?false:undefined,flow:COMPACT,cls:COMPACT?'flow':'',quiet:1,
-  hit(){if(!RM)W4().forEach((n,i)=>n.animate([{scale:1},{scale:1.16},{scale:1}],{duration:460,delay:[0,800,1650,2450][i],easing:'cubic-bezier(.2,1.4,.4,1)'}))},drop(v){if(!RM)S.words.classList.toggle('mosh',v)}});
- const me=()=>photo(S,{t:'паша_в_конце_года.jpg',img:'me_final',alt:'Паша держит ведро с бутылками пива',x:1190,y:40,w:660,close:false,flow:COMPACT,cls:COMPACT?'hero sm':''});
- if(COMPACT)S.later(()=>{const r=el('<div class="duo"></div>');S.stage.append(r);r.append(track(),me());S.fit()},RM?0:600);
- else{S.later(me,RM?0:600);S.gag('film','mercy.avi',track,RM?0:1700)}
+ S.later(()=>photo(S,{t:'паша_в_конце_года.jpg',img:'me_final',alt:'Паша держит ведро с бутылками пива',x:1190,y:40,w:660,close:false,flow:COMPACT,cls:COMPACT?'hero sm':''}),RM?0:600);
+ const hit=()=>{if(!RM)$$('.word',S.words).forEach((n,i)=>n.animate([{scale:1},{scale:1.16},{scale:1}],{duration:460,delay:[0,800,1650,2450][i],easing:'cubic-bezier(.2,1.4,.4,1)'}))},mosh=v=>{if(!RM)S.words.classList.toggle('mosh',v)};
+ // фоновая музыка: кусок песни из media/ сам поднимается из тишины и уходит в ноль. phrase и drop — секунды фразы и удара в файле
+ const M=S.c.music;if(M){let auto=0,sung=0;const o=M[1]||{},on=()=>{if(!Music.now)Music.play(M[0],o)};S.onsound=v=>v&&on();
+  if(Snd.on)on();else if(!Snd.quiet){auto=1;sound(true)}
+  S.off.push(()=>{Music.stop(.6);if(auto)setTimeout(()=>Snd.on&&S.dead&&idx!==N-1&&sound(false),700)});
+  S.every(()=>{const t=Snd.on?Music.time():-1;if(o.phrase!=null){if(t<o.phrase)sung=0;else if(!sung){sung=1;hit()}}if(o.drop!=null)mosh(t>=o.drop&&t<(o.end||1e9))},80)}
+ // откуда кусок: живая съёмка по ярлыку, как мемы на других экранах
+ S.icon('film','mercy.avi',()=>openLoop(S,[['sDAsySp2UgQ',199.2,220.9,203,206.5],['My8MdmayeWs',162.4,187.2,166.3,170.2]],{t:'The Ghost Inside — Mercy.avi',name:'The Ghost Inside, «Mercy»',bg:'me_final',x:510,y:150,w:900,cy:.2,hit,drop:mosh}));
  const NY=new Date(2027,0,1).getTime();let fired=0;
  const fire=()=>{if(fired)return;fired=1;Snd.tada();$$('.win',S.el).forEach(x=>x.shut(1));S.words.classList.add('off');const W=el('<div class="words ny"></div>');[['ny1',580,60,-3,'left'],['ny2',510,400,0,'zoom'],['ny3',610,790,-2,'right']].forEach((q,i)=>W.append(word(q,i*.25)));S.stage.append(W);
   S.icon('computer','ещё раз',()=>go(0));S.icon('info','о сайте',about);
   if(RM)return;const o=S.canvas(1);let P=[],n=0,nx=.2;const boom=(x,y)=>{const c=pick(['#FFE84A','#FF6EB4','#38E04A','#5DB4F2','#FF8A1E','#fff']),k=COMPACT?46:86;for(let i=0;i<k;i++){const a=i/k*6.283,v=rnd(120,420)*(COMPACT?.7:1);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(.9,1.8),c,s:rnd(2,5)})}Snd.noise(0,.5,.3,500,.6,'lowpass',90);Snd.noise(.18,.5,.08,6000,1,'highpass')};
   S.onbg=boom;S.raf(d=>{nx-=d;if(nx<0){nx=n++<40?rnd(.45,.95):rnd(1.2,2.4);boom(rnd(o.w*.1,o.w*.9),rnd(o.h*.1,o.h*.6))}o.g.globalCompositeOperation='source-over';o.g.fillStyle='rgba(5,5,7,.2)';o.g.fillRect(0,0,o.w,o.h);o.g.globalCompositeOperation='lighter';P=P.filter(p=>(p.l-=d)>0);P.forEach(p=>{p.vy+=150*d;p.vx*=1-1.1*d;p.vy*=1-1.1*d;p.x+=p.vx*d;p.y+=p.vy*d;o.g.globalAlpha=Math.min(1,p.l);o.g.fillStyle=p.c;o.g.fillRect(p.x,p.y,p.s,p.s)});o.g.globalAlpha=1})};
- S.later(()=>{const w=S.win({t:'Завершение работы 2026',i:'exit',x:672,y:768,w:COMPACT?1000:496,close:false,flow:COMPACT,cls:'fin'+(COMPACT?' flow':''),html:`<div class="row"><img src="${ico('exit')}" alt=""><p class="cd"></p></div>`,btn:[['Включить 2027',fire,1],['Прожить ещё раз',()=>go(0)]]}),c=$('.cd',w);
+ S.later(()=>{const w=S.win({t:'Завершение работы 2026',i:'exit',x:90,y:850,w:1000,close:false,flow:COMPACT,cls:'fin'+(COMPACT?' flow':''),html:`<div class="row"><img src="${ico('exit')}" alt=""><p class="cd"></p></div>`,btn:[['Включить 2027',fire,1],['Прожить ещё раз',()=>go(0)]]}),c=$('.cd',w);
   const tick=()=>{const s=Math.ceil((NY-Date.now())/1000);if(s<=0){c.textContent='2027 год уже здесь. Включаем?';if(s>-2)fire();return}const p=v=>String(v).padStart(2,'0'),D=s/86400|0;c.innerHTML=`До 2027 года осталось <b>${D?D+' дн. ':''}${p((s%86400)/3600|0)}:${p((s%3600)/60|0)}:${p(s%60)}</b>`;if(s<=10)Snd.n(880,0,.1,'square',.15)};tick();S.every(tick,1000)},RM?0:1300)};

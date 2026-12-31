@@ -72,7 +72,7 @@ function marks(){const c=SCENES[idx];$$('#months .b').forEach(b=>{const m=+b.dat
  $('#where').textContent=`${c.id==='beer'?'Рекорд':c.m===undefined||/itog|final/.test(c.id)?c.name:MONTHS[c.m]} ${idx+1}/${N}`;$('#prev').disabled=!idx;$('#next').disabled=idx===N-1;$('#prev').style.opacity=idx?1:.45;$('#next').style.opacity=idx===N-1?.45:1;$('#next').classList.toggle('hey',idx===0);$$('button',pop).forEach(b=>b.classList.toggle('now',b.dataset.i==idx));document.title=idx?c.name+' · Мой 2026 год':'Мой 2026 год'}
 $('#next').onclick=()=>{Snd.click();next()};$('#prev').onclick=()=>{Snd.click();prev()};
 function sound(v){Snd.set(v);if(S)$$('video',S.el).forEach(x=>x.muted=!v);if(S&&S.onsound)S.onsound(v);$('#snd').setAttribute('aria-pressed',v);$('#snd img').src=ico(v?'sound':'mute');$('#snd').title=v?'Выключить звук':'Включить звук'}
-sound(false);$('#snd').onclick=()=>{sound(!Snd.on);Snd.ding()};
+sound(false);$('#snd').onclick=()=>{sound(!Snd.on);Snd.quiet=!Snd.on;Snd.ding()};
 const canFull=root.requestFullscreen||root.webkitRequestFullscreen;if(!canFull)$('#full').style.display='none';
 const full=()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const p=canFull&&canFull.call(root);if(p&&p.catch)p.catch(()=>{$('#full').style.display='none'})}};$('#full').onclick=full;$('#full').title='На весь экран';
 const clock=()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('#clock').title=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})};clock();setInterval(clock,5000);

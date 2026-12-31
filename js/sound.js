@@ -1,6 +1,9 @@
-/* Звуки собираются на лету, аудиофайлов нет. Пока звук выключен, ничего не создаётся */
+/* Звуки собираются на лету, аудиофайлов для них нет */
 const Snd={on:false,ac:null,out:null,
- set(v){this.on=v;if(v){this.ac=this.ac||new (window.AudioContext||window.webkitAudioContext)();this.ac.resume();if(!this.out){this.out=this.ac.createGain();this.out.gain.value=.5;const c=this.ac.createDynamicsCompressor();this.out.connect(c);c.connect(this.ac.destination)}}else if(this.ac)this.ac.suspend()},
+ make(){if(this.ac)return;this.ac=new (window.AudioContext||window.webkitAudioContext)();this.out=this.ac.createGain();this.out.gain.value=.5;const c=this.ac.createDynamicsCompressor();this.out.connect(c);c.connect(this.ac.destination)},
+ // айфон пускает звук только из касания, поэтому первое касание тихо готовит его заранее
+ prime(){if(this.ac)return;this.make();const s=this.ac.createBufferSource();s.buffer=this.ac.createBuffer(1,1,22050);s.connect(this.ac.destination);s.start();this.ac.resume();setTimeout(()=>this.on||this.ac.suspend(),250)},
+ set(v){this.on=v;try{if(navigator.audioSession)navigator.audioSession.type=v?'playback':'auto'}catch(e){}if(v){this.make();this.ac.resume()}else if(this.ac)this.ac.suspend()},
  // нота: частота, когда, сколько, форма волны, громкость, куда съезжает частота
  n(f,at=0,len=.12,type='square',v=.16,to){if(!this.on)return;const a=this.ac,t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g);g.connect(this.out);o.start(t);o.stop(t+len+.02)},
  noise(at=0,len=.2,v=.2,f=1200,q=.8,type='bandpass',to){if(!this.on)return;const a=this.ac,t=a.currentTime+at,b=a.createBuffer(1,Math.max(1,a.sampleRate*len|0),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type=type;fl.frequency.setValueAtTime(f,t);if(to)fl.frequency.exponentialRampToValueAtTime(to,t+len);fl.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+len);s.connect(fl);fl.connect(g);g.connect(this.out);s.start(t)},
@@ -24,3 +27,14 @@ const Snd={on:false,ac:null,out:null,
  // рифф сочинён для сайта: три аккорда и барабаны
  riff(){const q=.21,b=[[0,82],[2,82],[3,98],[4,82],[6,110],[7,98],[8,82],[10,82],[11,123],[12,110],[14,98],[15,87]];b.forEach(([s,f])=>[1,1.5,2].forEach((m,i)=>this.n(f*m,s*q,q*1.1,'sawtooth',[.13,.09,.06][i])));for(let s=0;s<16;s++){if(s%4==0||s==10)this.n(150,s*q,.16,'sine',.6,40);if(s%8==4)this.noise(s*q,.18,.35,1800,.7);if(s%2==0)this.noise(s*q,.04,.12,8000,1,'highpass')}return 16*q}
 };
+
+/* Фоновая музыка: кусок поднимается из тишины, уходит в ноль и начинается заново.
+   Громкость ведёт WebAudio: у обычного плеера на айфоне её не поменять. o: up, down — секунды подъёма и спада, gap — пауза, v — громкость */
+const Music={now:null,buf:{},
+ async load(u){if(this.buf[u])return this.buf[u];try{const s=A(u);let d;if(s.startsWith('data:'))d=Uint8Array.from(atob(s.split(',')[1]),c=>c.charCodeAt(0)).buffer;else{const r=await fetch(s);if(!r.ok)return null;d=await r.arrayBuffer()}return this.buf[u]=await Snd.ac.decodeAudioData(d)}catch(e){return null}},
+ async play(u,o={}){if(!Snd.ac)return;this.stop(0);const m=this.now={};const b=await this.load(u);if(!b||this.now!==m)return;const{up=3.2,down=3.6,gap=.8,v=1}=o,a=Snd.ac,D=b.duration,g=m.g=a.createGain(),N=64,rise=new Float32Array(N),fall=new Float32Array(N);for(let i=0;i<N;i++){const k=i/(N-1);rise[i]=v*k**1.7;fall[i]=v*(1-k)**1.7}g.gain.value=0;g.connect(Snd.out);
+  const turn=()=>{if(this.now!==m)return;const s=m.s=a.createBufferSource();s.buffer=b;s.connect(g);const t=m.t=a.currentTime+.06,c=g.gain;c.cancelScheduledValues(0);c.setValueAtTime(0,t-.03);c.setValueCurveAtTime(rise,t,up);c.setValueAtTime(v,t+up+.001);c.setValueCurveAtTime(fall,t+D-down,down-.02);s.start(t);s.stop(t+D);s.onended=()=>setTimeout(turn,gap*1000)};turn()},
+ time(){return this.now&&this.now.t!=null&&Snd.ac?Snd.ac.currentTime-this.now.t:-1},
+ stop(f=.5){const m=this.now;this.now=null;if(!m||!m.g)return;const c=m.g.gain,t=Snd.ac.currentTime,x=c.value;c.cancelScheduledValues(0);c.setValueAtTime(x,t);c.linearRampToValueAtTime(0,t+f);if(m.s){m.s.onended=null;try{m.s.stop(t+f+.02)}catch(e){}}}};
+['pointerdown','touchend','keydown'].forEach(n=>addEventListener(n,()=>{if(!Snd.ac)Snd.prime();else if(Snd.on&&Snd.ac.state!=='running')Snd.ac.resume()},true));
+document.addEventListener('visibilitychange',()=>{if(Snd.on&&Snd.ac)document.hidden?Snd.ac.suspend():Snd.ac.resume()});
