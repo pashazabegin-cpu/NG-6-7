@@ -42,7 +42,7 @@ class Scene{
  kill(){this.leave();this.el.remove()}
 }
 // надпись WordArt: [id, x, y, поворот, как влетает, масштаб]
-function word([id,x,y,r=0,a='zoom',z=1],d,lab){const[w,h,t,txt]=WA[id];if(COMPACT)z=Math.min(z,950/w);const n=el(`<div class="word${lab?' label':''}" data-id="${id}" style="--x:${x};--y:${y};--w:${w+120};--h:${h+60+t};--t:${t};--r:${r};--z:${z};--d:${d}s;--in-anim:in-${a};--idle:${rnd(3.2,5.5).toFixed(2)}s"><img src="${A(`img/wa/${id}.svg`)}" alt="${txt}" draggable="false"></div>`);if(!lab)grab(n);return n}
+function word([id,x,y,r=0,a='zoom',z=1],d,lab){const[w,h,t,txt]=WA[id];if(COMPACT)z=Math.min(z,950/w);const n=el(`<div class="word${lab?' label':''}" data-id="${id}" style="--x:${x};--y:${y};--w:${w+120};--h:${h+60+t};--t:${t};--r:${r};--z:${z};--d:${d}s;--in-anim:in-${a};--idle:${rnd(3.2,5.5).toFixed(2)}s"><img src="${A(`img/wa/${id}.svg`)}" alt="${txt}" draggable="false">${lab?'':'<b></b>'}</div>`);if(!lab)grab(n);return n}
 // надписи можно таскать, а по клику они выделяются, как объект WordArt
 function grab(n){let ox=0,oy=0;const sel=()=>{$$('.word.sel').forEach(x=>x!==n&&x.classList.remove('sel'));n.classList.toggle('sel');Snd.pop();n.animate&&!RM&&n.animate([{scale:1},{scale:1.12},{scale:.95},{scale:1}],{duration:320})};
  if(COMPACT){n.style.touchAction='auto';n.onclick=sel;return}

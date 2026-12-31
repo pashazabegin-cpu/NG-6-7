@@ -9,7 +9,7 @@ let COMPACT=false,SCALE=1,zTop=10;
 
 /* Перетаскивание. grip — за что держим, box — что двигаем. В сцене координаты делим на её масштаб */
 function drag(grip,box,o={}){
- grip.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;const k=COMPACT?1:SCALE,x0=e.clientX,y0=e.clientY,l=box.offsetLeft,t=box.offsetTop;let mv=0;grip.setPointerCapture(e.pointerId);
+ grip.addEventListener('pointerdown',e=>{const q=e.target.closest('button');if(e.button||(q&&q!==grip))return;const k=COMPACT?1:SCALE,x0=e.clientX,y0=e.clientY,l=box.offsetLeft,t=box.offsetTop;let mv=0;grip.setPointerCapture(e.pointerId);
   const m=ev=>{const dx=(ev.clientX-x0)/k,dy=(ev.clientY-y0)/k;if(!mv&&Math.hypot(dx,dy)<5)return;if(!mv){mv=1;o.start&&o.start()}o.move?o.move(dx,dy,l,t,ev):(box.style.left=l+dx+'px',box.style.top=t+dy+'px')};
   const u=()=>{grip.removeEventListener('pointermove',m);grip.removeEventListener('pointerup',u);grip.removeEventListener('pointercancel',u);if(!mv&&o.tap)o.tap(e);if(mv&&o.end)o.end()};
   grip.addEventListener('pointermove',m);grip.addEventListener('pointerup',u);grip.addEventListener('pointercancel',u)})}
