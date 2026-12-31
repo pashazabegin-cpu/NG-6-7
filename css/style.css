@@ -253,7 +253,7 @@ a{color:var(--navy)}
 .mini i{display:block;font-style:normal;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--navy),var(--sky));padding:2px 5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini img{display:block;width:100%;height:auto;max-height:23vh;object-fit:cover;margin-top:2px}.mini span{display:block;padding:3px 2px 1px}
 .minis .mini:nth-child(2){margin-top:20px}
-.compact .words~.minis{margin-top:14px}
+.compact .words~.minis{margin-top:calc(52*var(--k))}
 .compact .mail .li b{white-space:nowrap;text-align:left}
 /* круглая обложка концерта */
 .ico.round{width:190px;position:relative}.ico.round img{width:158px;height:158px;border-radius:50%;object-fit:cover;border:7px solid #fff;outline:4px solid #000;filter:none!important}
@@ -263,7 +263,7 @@ a{color:var(--navy)}
 .compact #tray button{width:44px;height:44px}.compact #tray{padding:0}
 .compact .win>header{height:2em}.compact .win>header .mi,.compact .win>header .ma{display:none}.compact .win>header button{width:1.9em;height:1.6em}.compact .win>header button::after{inset:-.7em -.6em}.compact .win>header button i{inset:.35em .52em}
 .compact .win .b{min-height:44px}.compact .paint .b{min-height:0}.compact .pal>div{grid-template-columns:repeat(10,1fr)}
-.compact .mini img{height:calc(23vh*var(--mf,1))}.compact .mini{width:auto;max-width:44vw}.compact .mini i{max-width:0;min-width:100%}.compact .mini span{max-width:0;min-width:100%}
+.compact .mini img{height:calc(23vh*var(--mf,1))}.compact .mini{width:auto;min-width:92px;max-width:44vw}.compact .mini i{max-width:0;min-width:100%}.compact .mini span{max-width:0;min-width:100%}
 .compact .hero.sm{width:calc(min(54vw,24vh)*var(--mf,1))!important}
 /* телефон на боку: слева надписи и текст, справа фото и ярлыки */
 @media (orientation:landscape){
