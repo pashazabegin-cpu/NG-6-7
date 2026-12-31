@@ -247,12 +247,13 @@ a{color:var(--navy)}
 .compact .garl{height:46px}.compact .garl i{width:11px;height:16px;border-width:2px}
 .compact #where{text-align:left}
 @media (prefers-reduced-motion:reduce){.buoy,.garl i{animation:none}}
-.minis{display:flex;gap:8px;order:3;align-self:flex-end;flex:none;margin-bottom:auto}
+.minis{display:flex;align-items:flex-start;gap:8px;order:3;align-self:flex-end;flex:none;margin-bottom:auto}
 .compact .words:has(~.minis){margin-bottom:0}
 .mini{width:38vw;max-width:190px;background:var(--face);box-shadow:var(--out),4px 5px 0 rgba(0,0,0,.3);padding:3px;font:13px/1.25 Px98,Tahoma,sans-serif;animation:win .25s .9s steps(4) backwards}
 .mini i{display:block;font-style:normal;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--navy),var(--sky));padding:2px 5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini img{display:block;width:100%;height:auto;max-height:23vh;object-fit:cover;margin-top:2px}.mini span{display:block;padding:3px 2px 1px}
 .minis .mini:nth-child(2){margin-top:20px}
+.compact .words~.minis{margin-top:14px}
 .compact .mail .li b{white-space:nowrap;text-align:left}
 /* круглая обложка концерта */
 .ico.round{width:190px;position:relative}.ico.round img{width:158px;height:158px;border-radius:50%;object-fit:cover;border:7px solid #fff;outline:4px solid #000;filter:none!important}
@@ -271,7 +272,7 @@ a{color:var(--navy)}
  .compact .cap{position:absolute;left:10px!important;bottom:6px;width:56%!important;max-width:none}.compact .cap .body{font-size:1em}
  .compact .win.flow:not(.hero){position:absolute;left:10px!important;top:auto!important;bottom:6px;width:58%!important}
  .compact .icons{position:absolute;right:8px;bottom:6px;width:auto}
- .compact .minis{position:absolute;right:10px;top:6px}.compact .mini img{height:auto;max-height:46vh}.compact .mini{max-width:22vw}.minis .mini:nth-child(2){margin-top:0}
+ .compact .words~.minis{margin-top:0}.compact .minis{position:absolute;right:10px;top:6px}.compact .mini img{height:auto;max-height:46vh}.compact .mini{max-width:22vw}.minis .mini:nth-child(2){margin-top:0}
  .compact .hero.sm{position:absolute;left:auto!important;right:4%;top:6px!important;width:min(34vw,60vh)!important}
  .compact .buoy{width:min(34vw,62vh);right:3vw;bottom:auto;top:4%}.compact .ship{width:34vw;left:auto;right:6%;bottom:34%}.compact .kb{left:64%;margin:0;bottom:70px;width:min(24vw,44vh)}
  .compact .demo{height:100%}.compact .demo .fr{width:auto;height:58vh;margin:auto}.compact .demo{font-size:3.6vh}.compact .words.ny{left:22%;top:4px}
@@ -279,3 +280,9 @@ a{color:var(--navy)}
 @media (orientation:portrait){.compact .icons.side{position:absolute;right:2px;top:36%;width:auto;flex-direction:column;align-items:flex-end}}
 .compact .hero{margin-top:calc(26*var(--k))}
 @media (orientation:landscape){.compact .hero{margin-top:0}}
+/* кружок с концерта */
+.tg{--d:min(74vh,88vw);position:absolute;z-index:25;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 7px #fff,0 0 0 12px #000,0 0 0 200vmax rgba(0,0,0,.55);animation:tg .36s cubic-bezier(.2,1.35,.4,1)}
+.tg video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.035);pointer-events:none}
+.tg svg{position:absolute;inset:0;transform:rotate(-90deg)}.tg circle{fill:none;stroke:#ffe84a;stroke-width:2.4;stroke-dasharray:100;stroke-dashoffset:100}
+.tg:focus-visible{outline:none}.tg.bye{animation:tg .24s ease-in reverse forwards}@keyframes tg{from{transform:scale(.12);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tg,.tg.bye{animation:none}}

@@ -5,6 +5,12 @@ const say=(S,t,text,ic='info',o={})=>S.win({t,i:ic,ic,w:520,cy:.4,text,btn:[['OK
 const row=(a,b,cls='')=>el(`<p class="li ${cls}"><span>${a}</span><b>${b}</b></p>`);
 const push=(L,n)=>{L.append(n);L.scrollTop=9e9;return n};
 
+// кружок из Телеграма: раскрывается со звуком, по кольцу бежит время, по нажатию или в конце закрывается
+const circle=(S,src,cover,name)=>{const was=$('.tg',S.el);if(was)return was.click();
+ const b=el(`<button class="tg noswipe" aria-label="${name}. Нажми, чтобы закрыть"><video src="${A(src)}" poster="${A(cover)}" playsinline preload="auto"></video><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.4" pathLength="100"/></svg></button>`),v=$('video',b),c=$('circle',b);
+ const end=()=>{if(b.gone)return;b.gone=1;v.pause();Snd.close();b.classList.add('bye');setTimeout(()=>b.remove(),RM?0:240)};b.onclick=end;v.onended=end;S.el.append(b);b.focus({preventScroll:true});
+ v.muted=false;const p=v.play();if(p)p.catch(()=>{if(b.gone)return;v.muted=true;v.play().catch(()=>{})});S.raf(()=>{if(b.gone)return false;c.style.strokeDashoffset=100-100*(v.currentTime/(v.duration||1))})};
+
 GAGS.intro=S=>{
  S.later(()=>photo(S,{t:'паша.jpg',img:'me_first',alt:'Паша с бутылкой пива и маленькой собакой',x:90,y:36,w:690,close:false,flow:COMPACT,cls:COMPACT?'hero sm':''}),RM?0:500);
  S.later(()=>S.win({t:'Культурное просвещение',i:'computer',ic:'info',x:860,y:800,w:980,close:false,flow:COMPACT,cls:COMPACT?'flow':'',text:'И немного культурного просвещения: чтобы вы не забывали мемы этого года.',btn:[['Поехали со звуком',()=>{sound(true);Snd.hello();next()},1],['Поехали тихо',()=>next()]]}),RM?0:1100)};
@@ -87,6 +93,7 @@ GAGS.jun=S=>{
  const lpo={t:'linkin_park.jpg',img:'lp',alt:'Паша и Дима на концерте Linkin Park во Флоренции',sub:'(очень скучали по семьям)'};
  if(COMPACT)S.photo('cd','концерт.jpg',lpo);else S.gag('cd','концерт.jpg',()=>{const w=photo(S,{t:'linkin_park.jpg',img:'lp',alt:'Паша и Дима на концерте Linkin Park во Флоренции',x:1350,y:30,w:510,stat:['(очень скучали по семьям)'],html:`<div class="row gap"><button class="b">Орать в толпе</button><div class="eq" aria-hidden="true">${'<i></i>'.repeat(14)}</div></div>`}),b=$('.body .b',w),e=$('.eq',w);let on=0;
   b.onclick=()=>{on=!on;b.textContent=on?'Хватит орать':'Орать в толпе';e.classList.toggle('on',on);if(on&&!Snd.on)sound(true);const lp=()=>{if(on&&!w.gone&&!S.dead)S.later(lp,Snd.riff()*1000)};lp()};w.stat[0].classList.add('big');return w},800);
+ const av=S.icon('film','концерт.avi',()=>circle(S,'media/concert.mp4','img/concert.webp','Кружок Паши с концерта Linkin Park'));av.classList.add('round');$('img',av).src=A('img/concert.webp');S.icons.prepend(av);
  let turbo=0,n=0,mx=-999,my=-999;const o=S.canvas(1),F=[],born=()=>({x:rnd(-20,o.w),y:rnd(-20,o.h),r:rnd(2,6),a:rnd(0,6),s:rnd(.4,1)});for(let i=0;i<(COMPACT?46:120);i++)F.push(born());S.onmove=(x,y)=>{mx=x;my=y};
  if(!RM)S.raf((d,t)=>{const g=o.g,[nx,ny]=S.map(.745,.768);g.clearRect(0,0,o.w,o.h);g.fillStyle='rgba(255,250,232,.9)';g.strokeStyle='rgba(255,250,232,.75)';g.lineWidth=1;F.forEach(p=>{const dx=nx-p.x,dy=ny-p.y,L=Math.hypot(dx,dy)||1,f=(turbo?1500:300)/Math.max(L*.02,1)*p.s;p.x+=(dx/L*f*.32+Math.sin(t+p.a)*22)*d;p.y+=(dy/L*f*.32+Math.cos(t*.8+p.a)*16+6)*d;const qx=p.x-mx,qy=p.y-my,Q=Math.hypot(qx,qy);if(Q<90){p.x+=qx/Q*240*d;p.y+=qy/Q*240*d}if(L<16){n++;Object.assign(p,born());Math.random()<.5?p.x=-10:p.y=-10}const r=p.r*(L<120?L/120:1);g.beginPath();for(let k=0;k<5;k++){const a=p.a+k*1.257;g.moveTo(p.x,p.y);g.lineTo(p.x+Math.cos(a)*r*1.5,p.y+Math.sin(a)*r*1.5)}g.stroke();g.beginPath();g.arc(p.x,p.y,r*.5,0,7);g.fill()})});
  S.icon('star','турбо!',()=>{if(turbo||RM)return;turbo=1;Snd.noise(0,2.2,.3,300,.7,'bandpass',2600);const[nx,ny]=S.map(.745,.768),R=S.el.getBoundingClientRect();

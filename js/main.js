@@ -33,7 +33,7 @@ class Scene{
   let pair=null;(c.words||[]).forEach(q=>{const n=add(q);if(COMPACT&&/^ni[267]$/.test(q[0])){if(!pair){pair=el('<div class="pairs"></div>');W.append(pair)}n.classList.add('pair');pair.append(n)}else W.append(n)});
   this.stage.append(W);this.words=W;
   if(c.cap)this.caption(c.cap,c.at,d*1000+250);
-  (c.yt||[]).forEach((v,i)=>{const b=this.icon('film',v[3]||'мем.avi',()=>openVideo(this,v,i));if(v[4]){b.classList.add('round');$('img',b).src=A(`img/${v[4]}.webp`)}});
+  (c.yt||[]).forEach((v,i)=>this.icon('film',v[3]||'мем.avi',()=>openVideo(this,v,i)));
   void this.el.offsetWidth;this.el.classList.add('on');
   if(this.img)load(c.img).then(()=>!this.dead&&S===this&&this.img.decode().catch(()=>{}).then(()=>!this.dead&&!c.video&&Live.start(this.bg,this.img,c,this.pos)));
   if(GAGS[c.id])GAGS[c.id](this);this.fit()}
@@ -89,7 +89,7 @@ function about(){if(!S)return;S.win({t:'О сайте',i:'info',x:460,y:90,w:100
 
 /* Клавиши, свайпы, колесо, мышь */
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key,b=document.activeElement,ui=b&&b!==document.body&&/BUTTON|A|INPUT/.test(b.tagName);if(!$('#boot').hidden)return;
- if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!ui)||(k==='Enter'&&!ui)){e.preventDefault();next()}else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}else if(k==='Home')go(0);else if(k==='End')go(N-1);else if(k==='Escape'){if(!M.hidden)menu(false);else{const w=S&&$('.win.top:not(.cap) .x',S.el);w&&w.click()}}else if(/^[fа]$/i.test(k)&&!ui)full();else if(/^[mь]$/i.test(k)&&!ui)$('#snd').click()});
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!ui)||(k==='Enter'&&!ui)){e.preventDefault();next()}else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}else if(k==='Home')go(0);else if(k==='End')go(N-1);else if(k==='Escape'){const q=S&&$('.tg:not(.bye)',S.el);if(q)q.click();else if(!M.hidden)menu(false);else{const w=S&&$('.win.top:not(.cap) .x',S.el);w&&w.click()}}else if(/^[fа]$/i.test(k)&&!ui)full();else if(/^[mь]$/i.test(k)&&!ui)$('#snd').click()});
 let tx=0,ty=0,tw=null;desk.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;tw=e.touches.length>1||e.target.closest('.win:not(.cap),.noswipe')},{passive:true});
 desk.addEventListener('touchend',e=>{if(tw)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)dx<0?next():prev()},{passive:true});
 let wl=0;addEventListener('wheel',e=>{if(e.ctrlKey||e.target.closest('.scroll,#menu,.win'))return;const n=Date.now(),d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)>28&&n-wl>1100){wl=n;d>0?next():prev()}},{passive:true});
