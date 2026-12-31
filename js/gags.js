@@ -62,8 +62,8 @@ GAGS.may_nice=S=>{
 GAGS.may2=S=>S.gag('palette','paint.exe',()=>{
  const P=['#000','#808080','#800000','#808000','#008000','#008080','#000080','#800080','#808040','#004040','#0080ff','#004080','#4000ff','#804000','#fff','#c0c0c0','#f00','#ff0','#0f0','#0ff','#00f','#f0f','#ffff80','#00ff80','#80ffff','#8080ff','#ff0080','#ff8040'];
  const TN=['Звезда','Большое облако','Ластик возвращает льва','Заливка','Пипетка','Рык','Карандаш','Кисть','Распылитель облаков','Текст','Линия','Волна','Прямоугольник','Треугольник','Эллипс','Круглый прямоугольник'];
- const w=S.win({t:'лев.bmp — Paint',i:'palette',x:905,y:26,w:985,max:1,cy:.3,menu:['Файл','Правка','Вид','Рисунок','Справка'],html:`<div class="paint noswipe"><div class="tools">${TN.map((n,i)=>`<button class="b" title="${n}" aria-label="${n}"><i style="background:url(${ico('tools')}) ${i/15*100}% 0/1600% 100%"></i></button>`).join('')}</div><div class="cvb"><canvas width="860" height="600" aria-label="Холст: лев"></canvas></div><div class="pal"><span class="cc"><i></i></span><div>${P.map(c=>`<button style="background:${c}" aria-label="Цвет ${c}" data-c="${c}"></button>`).join('')}</div></div></div>`,stat:['Распыляй облако на льва','860×600'],btn:[['Заново',()=>{base();auto()}],['Сохранить',()=>{try{const a=document.createElement('a');a.download='лев_с_облаком.png';a.href=c.toDataURL('image/png');a.click();w.stat[0].textContent='Сохранено. Лев доволен'}catch(e){w.stat[0].textContent='Сохранено в сердце'}Snd.tada()}]]});
- const c=$('canvas',w),g=c.getContext('2d',{willReadFrequently:true}),B=document.createElement('canvas');B.width=860;B.height=600;const im=S.img;let t=8,col='#fff',run=0;
+ const w=S.win({t:'лев.bmp — Paint',i:'palette',x:1265,y:56,w:625,big:[905,26,985],max:1,cy:.3,menu:['Файл','Правка','Вид','Рисунок','Справка'],html:`<div class="paint noswipe"><div class="tools">${TN.map((n,i)=>`<button class="b" title="${n}" aria-label="${n}"><i style="background:url(${ico('tools')}) ${i/15*100}% 0/1600% 100%"></i></button>`).join('')}</div><div class="cvb"><canvas width="860" height="600" aria-label="Холст: лев"></canvas></div><div class="pal"><span class="cc"><i></i></span><div>${P.map(c=>`<button style="background:${c}" aria-label="Цвет ${c}" data-c="${c}"></button>`).join('')}</div></div></div>`,stat:['Распыляй облако на льва','860×600'],btn:[['Заново',()=>{base();auto()}],['Сохранить',()=>{try{const a=document.createElement('a');a.download='лев_с_облаком.png';a.href=c.toDataURL('image/png');a.click();w.stat[0].textContent='Сохранено. Лев доволен'}catch(e){w.stat[0].textContent='Сохранено в сердце'}Snd.tada()}]]});
+ const c=$('canvas',w),g=c.getContext('2d',{willReadFrequently:true}),B=document.createElement('canvas');B.width=860;B.height=600;const im=new Image();im.src=A('img/lion.webp');let t=8,col='#fff',run=0;
  const base=()=>{const k=im.naturalWidth/1920;B.getContext('2d').drawImage(im,680*k,90*k,1240*k,865*k,0,0,860,600);g.drawImage(B,0,0)};
  const set=i=>{t=i;$$('.tools .b',w).forEach((b,j)=>b.classList.toggle('on',j===i));w.stat[0].textContent=TN[i]},setc=v=>{col=v;$('.cc i',w).style.background=v};
  $$('.tools .b',w).forEach((b,i)=>b.onclick=()=>{Snd.click();if(i===5){Live.ripple(.72,.6);Snd.n(90,0,.9,'sawtooth',.25,46);Snd.noise(0,.8,.3,300,.5,'lowpass');w.stat[0].textContent='Р-р-р';return}set(i)});$$('.pal button',w).forEach(b=>b.onclick=()=>{setc(b.dataset.c);Snd.click()});
@@ -93,13 +93,13 @@ GAGS.jun=S=>{
   [...$$('.word',S.el),...$$('.win',S.el)].forEach((q,i)=>{const r=q.getBoundingClientRect(),k=COMPACT?1:SCALE,at=`${(nx+R.left-r.left-r.width/2)/k}px ${(ny+R.top-r.top-r.height/2)/k}px`,o0={translate:q.style.translate||'0 0',scale:1,rotate:'0deg'};q.animate([o0,{translate:at,scale:.02,rotate:'620deg',offset:.42,easing:'steps(1)'},{translate:at,scale:.02,rotate:'620deg',offset:.7,easing:'cubic-bezier(.2,1.5,.4,1)'},o0],{duration:2600,delay:i*90,easing:'cubic-bezier(.6,0,.9,.4)',fill:'backwards'})});
   S.later(()=>Snd.pop(),2100);S.later(()=>{turbo=0;say(S,'Пухосос',`Засосано: ${n} пушинок и вся презентация. Вернул как было.`,'info',{x:640,y:380})},3300)},true)};
 
-/* Июль: синий экран, потом барабан */
+/* Июль: барабан, а синий экран прячется за ярлыком «работа.exe» */
 GAGS.jul1=S=>{
  const d=el(`<div class="demo"><div class="fr"><div class="hand noswipe" role="button" tabindex="0" aria-label="Крутить барабан"><img class="wh" src="${A('img/wheel.svg')}" alt="Барабан, стрелка на секторе «Банкрот»"><i class="vg"></i><i class="pt"></i></div></div><h2>Июль. Сектор «Банкрот»</h2><p>Я потерял работу</p></div>`);S.stage.append(d);
  const w=$('.wh',d),f=$('.hand',d),p=$('p',d),T=['Я потерял работу','Крутим ещё раз. Банкрот','Барабан честный. Почти','Сектор «Приз» выпадет в октябре'];let a=0,n=-1,busy=0;
  const spin=()=>{if(busy)return;busy=1;n++;a+=360*(4+n%2);const ms=RM?10:3600;w.style.transition=`transform ${ms}ms cubic-bezier(.12,.62,.12,1)`;w.style.transform=`rotate(${a}deg)`;for(let i=0;i<34;i++)S.later(()=>Snd.tick(),ms*Math.pow(i/34,2.4));S.later(()=>{busy=0;Snd.sad();p.textContent=T[n%T.length]},ms)};
  f.onclick=spin;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();spin()}};
- const b=el(`<div class="bsod"><pre>Обнаружена проблема. Работа завершена, чтобы не повредить сотрудника.
+ const bsod=()=>{if($('.bsod',S.el))return;const b=el(`<div class="bsod"><pre>Обнаружена проблема. Работа завершена, чтобы не повредить сотрудника.
 
 РАБОТА_НЕ_НАЙДЕНА
 
@@ -110,9 +110,10 @@ GAGS.jul1=S=>{
 
 Сохраняю нервы на диск: <span>0</span>%
 Нажмите «Так нечестно», чтобы продолжить.</pre></div>`),s=$('span',b);S.el.append(b);Snd.err();let c=0,k=0;S.every(h=>{c=Math.min(100,c+7);s.textContent=c;if(c>=100)clearInterval(h)},260);
- const end=()=>{if(b.gone)return;b.gone=1;$$('.win',S.el).forEach(x=>x.shut(1));b.classList.add('bye');S.later(()=>{b.remove();spin()},RM?0:480)};
+ const end=()=>{if(b.gone)return;b.gone=1;$$('.win',S.el).forEach(x=>x.shut(1));b.classList.add('bye');S.later(()=>b.remove(),RM?0:480)};
  const nf=()=>{if(b.gone)return;const i=k++,q=()=>k>3?end():nf();S.win({t:'ТАК НЕЧЕСТНО',fan:1,x:660+[0,260,-330,120][i%4],y:400+[0,150,210,-190][i%4],w:560,cy:.5,ic:'err',text:'так нечестно',btn:[['так нечестно',q,1],['так нечестно',q]]});Snd.err()};
- S.later(nf,RM?200:1500);S.later(()=>k===1&&nf(),4600);S.later(end,15000)};
+ S.later(nf,RM?200:900);S.later(()=>k===1&&nf(),4600);S.later(end,15000)};
+ S.icon('err','работа.exe',bsod);S.later(spin,700)};
 
 /* Июль: драккар и полотенца */
 GAGS.jul2=S=>{
@@ -203,9 +204,9 @@ GAGS.dec=S=>{
 /* Декабрь: защита работы от Паттинсона */
 GAGS.dec2=S=>{
  const J=['Паша, дизайнер','Тигр Муся','Пиббл','Колобок','Котёнок-рыцарь','Пухосос','Дед Мороз','Барс Мэй-Мэй','Ты, который это читает','Пингвин','Эйчар','Снегурочка'];
- const start=S.gag('fw','защита',()=>{let c=0,h=0,k=0,over=0;const N=10,m=S.win({t:'Защита работы',i:'fw',x:1360,y:60,w:500,cy:.06,html:'<p>Паттинсон.exe пробует заменить всех. Жми «Запретить».</p><div class="prog red gap"><i></i></div>',stat:['Отбито: 0 из '+N]}),b=$('.prog i',m);
-  const spawn=()=>{if(over||m.gone)return;const q=S.win({t:'Внимание',i:'warn',ic:'fw',fan:1,x:rnd(90,1180),y:rnd(130,480),w:500,cy:.55,quiet:1,text:`Паттинсон.exe хочет заменить: ${J[k++%J.length]}`,btn:[['Запретить',x=>{if(over)return;x.shut(1);c++;Snd.pop();m.stat[0].textContent=`Отбито: ${c} из ${N}`;if(c>=N)end(1)},1]]});q.enemy=1;Snd.n(330,0,.1,'square',.12)};
-  const end=v=>{over=1;$$('.win',S.el).forEach(x=>x.enemy&&x.shut(1));m.shut(1);v?Snd.tada():Snd.sad();S.win({t:v?'Работа защищена':'Заменён',i:v?'star':'err',ic:v?'star':'err',x:640,y:330,w:640,cy:.4,text:v?'Все остались на местах. Роберт ушёл примерять шлем.':'Паттинсон заменил всех, даже этот сайт. Но он тут новенький, можно отыграться.',btn:[['Ещё раз',x=>{x.shut(1);start()},1],['Хватит']]})};
+ const start=S.gag('fw','защита',()=>{let c=0,h=0,k=0,over=0;const N=10,m=S.win({t:'Защита работы',i:'fw',x:1090,y:50,w:500,cy:.06,html:'<p>Паттинсон.exe пробует заменить всех. Жми «Запретить».</p><div class="prog red gap"><i></i></div>',stat:['Отбито: 0 из '+N]}),b=$('.prog i',m);
+  const spawn=()=>{if(over||m.gone)return;const q=S.win({t:'Внимание',i:'warn',ic:'fw',fan:1,x:rnd(60,1330),y:rnd(335,520),w:500,cy:.62,quiet:1,text:`Паттинсон.exe хочет заменить: ${J[k++%J.length]}`,btn:[['Запретить',x=>{if(over)return;x.shut(1);c++;Snd.pop();m.stat[0].textContent=`Отбито: ${c} из ${N}`;if(c>=N)end(1)},1]]});q.enemy=1;Snd.n(330,0,.1,'square',.12)};
+  const end=v=>{over=1;$$('.win',S.el).forEach(x=>x.enemy&&x.shut(1));m.shut(1);v?Snd.tada():Snd.sad();S.win({t:v?'Работа защищена':'Заменён',i:v?'star':'err',ic:v?'star':'err',x:640,y:330,w:640,cy:.4,text:v?'Все остались на местах. Роберт вернулся на кухню.':'Паттинсон заменил всех, даже этот сайт. Но он тут новенький, можно отыграться.',btn:[['Ещё раз',x=>{x.shut(1);start()},1],['Хватит']]})};
   spawn();S.every(i=>{if(over||m.gone)return clearInterval(i);spawn()},COMPACT?1150:900);S.every(i=>{if(over||m.gone)return clearInterval(i);const e=$$('.win:not(.shut)',S.el).filter(x=>x.enemy).length;h=clamp(h+(e>2?e*.55:-1.2),0,100);b.style.width=h+'%';if(h>=100)end(0)},120);return m},1500)};
 
 /* Итоги: дефрагментация года */

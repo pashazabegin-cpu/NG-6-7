@@ -24,11 +24,12 @@ function openWin(S,o){
  w.front=()=>{$$('.win.top',S.el).forEach(x=>x.classList.remove('top'));w.classList.add('top');w.style.zIndex=++zTop};
  w.shut=q=>{if(w.gone)return;w.gone=1;if(!q)Snd.close();w.classList.add('shut');setTimeout(()=>w.remove(),RM?0:170);if(o.close)o.close();const n=$$('.win:not(.shut)',S.el).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(n)n.front()};
  const x=$('.x',w);if(x)x.onclick=()=>w.shut();
+ if(o.big&&!COMPACT){const m=$('.ma',w);let on=0;m.removeAttribute('aria-hidden');m.tabIndex=0;m.setAttribute('aria-label','Развернуть');m.onclick=()=>{on^=1;const[X,Y,B]=on?o.big:[o.x,o.y,o.w];w.style.left=X+'px';w.style.top=Y*(1+E)+'px';w.style.width=B/24+'em';Snd.open()}}
  w.addEventListener('pointerdown',()=>w.front(),true);
  const W=o.w||520;w.style.width=W/24+'em';S.stage.append(w);
  if(COMPACT&&!o.flow){const R=S.stage.getBoundingClientRect(),r=()=>{const n=$$('.win:not(.cap):not(.shut)',S.el).indexOf(w)%5;w.style.left=clamp((R.width-w.offsetWidth)/2+(o.fan?n*9-14:0),2,999)+'px';w.style.top=clamp((R.height-w.offsetHeight)*(o.cy??.45)+(o.fan?n*16-20:0),4,9999)+'px'};r();$$('img',w).forEach(m=>m.complete||m.addEventListener('load',r))}
  else if(!COMPACT){w.style.left=(o.x??(1920-W)/2)+'px';w.style.top=(o.y??300)*(1+E)+'px'}
- drag($('header',w),w);w.front();if(!o.quiet)Snd.open();return w}
+ drag($('header',w),w);w.front();if(COMPACT&&o.flow){S.fit();$$('img',w).forEach(m=>m.complete||m.addEventListener('load',()=>S.dead||S.fit()))}if(!o.quiet)Snd.open();return w}
 
 /* Мем-видео в окне проигрывателя. Там, где чужие плееры запрещены, показываем ссылку */
 let NOFRAME=false;

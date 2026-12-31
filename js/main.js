@@ -22,7 +22,7 @@ class Scene{
  map(u,v){const[x,y,w,h,W,H]=this.crop();return[(u-x)/w*W+this.bg.offsetLeft,(v-y)/h*H+this.bg.offsetTop+this.img.offsetTop]}
  unmap(a,b){const[x,y,w,h,W,H]=this.crop();return[(a-this.bg.offsetLeft)/W*w+x,(b-this.bg.offsetTop-this.img.offsetTop)/H*h+y]}
  win(o){return openWin(this,o)}
- icon(n,label,f,go){if(!this.icons){this.icons=el('<div class="icons"></div>');this.stage.append(this.icons)}const b=el(`<button class="ico${go?' go':''}"><img src="${ico(n)}" alt=""><span>${label}</span></button>`);b.onclick=()=>{Snd.click();f()};this.icons.append(b);return b}
+ icon(n,label,f,go){if(!this.icons){this.icons=el(`<div class="icons${this.c.side?' side':''}"></div>`);this.stage.append(this.icons)}const b=el(`<button class="ico${go?' go':''}"><img src="${ico(n)}" alt=""><span>${label}</span></button>`);b.onclick=()=>{Snd.click();f()};this.icons.append(b);return b}
  // окно-прикол: на компьютере открывается само, на телефоне по ярлыку
  gag(n,label,open,wait=1500){let w=null;const f=()=>{if(w&&!w.gone&&w.isConnected){w.front();return}w=open()};this.icon(n,label,f,true);if(!COMPACT)this.later(f,wait);return f}
  // фото: на компьютере окно открывается само, на телефоне сразу видна карточка, по тапу она раскрывается
@@ -33,10 +33,12 @@ class Scene{
   let pair=null;(c.words||[]).forEach(q=>{const n=add(q);if(COMPACT&&/^ni[267]$/.test(q[0])){if(!pair){pair=el('<div class="pairs"></div>');W.append(pair)}n.classList.add('pair');pair.append(n)}else W.append(n)});
   this.stage.append(W);this.words=W;
   if(c.cap)this.caption(c.cap,c.at,d*1000+250);
-  (c.yt||[]).forEach((v,i)=>this.icon('film',v[3]||'мем.avi',()=>openVideo(this,v,i)));
+  (c.yt||[]).forEach((v,i)=>{const b=this.icon('film',v[3]||'мем.avi',()=>openVideo(this,v,i));if(v[4]){b.classList.add('round');$('img',b).src=A(`img/${v[4]}.webp`)}});
   void this.el.offsetWidth;this.el.classList.add('on');
   if(this.img)load(c.img).then(()=>!this.dead&&S===this&&this.img.decode().catch(()=>{}).then(()=>!this.dead&&!c.video&&Live.start(this.bg,this.img,c,this.pos)));
-  if(GAGS[c.id])GAGS[c.id](this)}
+  if(GAGS[c.id])GAGS[c.id](this);this.fit()}
+ // на маленьком экране уменьшаем надписи и карточки, пока всё не поместится
+ fit(){if(!COMPACT||!this.words)return;const s=this.stage,land=innerWidth>innerHeight,k=parseFloat(root.style.getPropertyValue('--k'));let f=1;const set=()=>{s.style.setProperty('--k',k*f+'px');s.style.setProperty('--mf',f)},end=n=>n.offsetTop+n.offsetHeight,bad=()=>{if(!land)return[...s.children].some(n=>getComputedStyle(n).position!=='absolute'&&end(n)>s.clientHeight-4);const c=$('.cap,.win.flow:not(.hero)',this.el);return end(this.words)+34*k*f>(c?c.offsetTop:s.clientHeight)};set();while(bad()&&f>.36){f-=.04;set()}}
  caption(t,[x,y,w],wait){const n=this.win({t:this.c.name.toLowerCase().replace(': ','_')+'.txt',i:'notepad',cls:'cap still',flow:1,quiet:1,max:1,x,y,w,html:'<span></span><s></s>'});n.body.setAttribute('aria-label',t);const[a,b]=n.body.children;b.textContent=t;if(RM){a.textContent=t;b.textContent='';return}let k=0;this.later(()=>this.every(h=>{k=Math.min(t.length,k+2);a.textContent=t.slice(0,k);b.textContent=t.slice(k);if(k%6==0)Snd.tick();if(k>=t.length)clearInterval(h)},28),wait)}
  leave(){this.dead=1;this.T.forEach(clearTimeout);this.K.forEach(clearInterval);this.off.forEach(f=>f());$$('iframe,video',this.el).forEach(f=>f.remove())}
  kill(){this.leave();this.el.remove()}
@@ -50,7 +52,7 @@ function grab(n){let ox=0,oy=0;const sel=()=>{$$('.word.sel').forEach(x=>x!==n&&
 
 /* Переходы */
 const MASKS=()=>{const w=64,h=36,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),th=Array.from({length:w*h/4},Math.random),out=[];for(let k=1;k<9;k++){g.clearRect(0,0,w,h);for(let i=0;i<th.length;i++)if(th[i]>k/9)g.fillRect(i%(w/2)*2,(i/(w/2)|0)*2,2,2);out.push(`url(${c.toDataURL()})`)}return out};
-function go(i,o={}){i=clamp(i,0,N-1);if(i===idx&&!o.force)return;if(ending)ending();const back=i<idx,c=SCENES[i],prev=S,n=new Scene(c);S=n;idx=i;menu(false);marks();if(!o.nohash)try{history.replaceState(null,'','#'+c.id)}catch(e){}
+function go(i,o={}){i=clamp(i,0,N-1);if(i===idx&&!o.force)return;if(ending)ending();const back=i<idx,c=SCENES[i],prev=S,n=new Scene(c);S=n;idx=i;menu(false);marks();if(!o.nohash&&!o.pop&&location.hash!=='#'+c.id)try{history[prev?'pushState':'replaceState'](null,'','#'+c.id)}catch(e){}
  Promise.all([load(c.img),...(c.words||[]).map(q=>new Promise(r=>{const m=new Image();m.onload=m.onerror=r;m.src=A(`img/wa/${q[0]}.svg`)}))]).then(()=>{if(S!==n)return;Live.stop();if(prev)prev.leave();
   let t=RM?'fade':back?'wipe':(o.tr||c.tr);if(!prev)t='none';const top={suck:1,roll:1,off:1,dissolve:1,crash:1}[t],T={none:0,spin:850,cube:900,checker:950,roll:900,off:560,crash:620,dissolve:760,fade:400}[t]??860;
   if(top)desk.prepend(n.el);else desk.append(n.el);
@@ -93,9 +95,10 @@ desk.addEventListener('touchend',e=>{if(tw)return;const dx=e.changedTouches[0].c
 let wl=0;addEventListener('wheel',e=>{if(e.ctrlKey||e.target.closest('.scroll,#menu,.win'))return;const n=Date.now(),d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)>28&&n-wl>1100){wl=n;d>0?next():prev()}},{passive:true});
 desk.addEventListener('pointermove',e=>{if(!S||e.pointerType==='touch'||RM)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;S.bg.style.transform=`translate(${-x*1.4}%,${-y*1.4}%)`;S.onmove&&S.onmove(e.clientX,e.clientY)});
 desk.addEventListener('pointerdown',e=>{if(!S||!S.shown||e.target.closest('.win,.word:not(.label),button,a'))return;$$('.word.sel').forEach(x=>x.classList.remove('sel'));if(S.img)Live.ripple(...S.unmap(e.clientX,e.clientY));S.onbg&&S.onbg(e.clientX,e.clientY,e)});
-let rs;function layout(){const w=desk.clientWidth,h=desk.clientHeight,c=w<860||h<470,was=COMPACT;COMPACT=c;document.body.classList.toggle('compact',c);SCALE=c?1:Math.min(w/1920,h/1080);E=c?0:clamp(h/SCALE/1080-1,0,1.2);root.style.setProperty('--e',E);root.style.setProperty('--s',SCALE);root.style.setProperty('--k',(c?(h>w?Math.min(w/1060,h/1500):h/1500):1)+'px');Live.size();if(S&&S.onsize)S.onsize();if(S&&was!==c)go(idx,{force:1,tr:'none'})}
+let rs;function layout(){const w=desk.clientWidth,h=desk.clientHeight,c=w<860||h<470,was=COMPACT;COMPACT=c;document.body.classList.toggle('compact',c);SCALE=c?1:Math.min(w/1920,h/1080);E=c?0:clamp(h/SCALE/1080-1,0,1.2);root.style.setProperty('--e',E);root.style.setProperty('--s',SCALE);root.style.setProperty('--k',(c?(h>w?Math.min(w/1060,h/1500):h/1500):1)+'px');Live.size();if(S&&S.onsize)S.onsize();if(S)S.fit();if(S&&was!==c)go(idx,{force:1,tr:'none'})}
 addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,80)});
-addEventListener('hashchange',()=>{const i=SCENES.findIndex(c=>'#'+c.id===location.hash);if(i>=0&&i!==idx)go(i)});
+// «Назад» в браузере возвращает на прошлый экран, а не закрывает сайт
+const fromUrl=()=>{const i=location.hash?SCENES.findIndex(c=>'#'+c.id===location.hash):0;if(i>=0&&i!==idx&&$('#boot').hidden)go(i,{pop:1})};addEventListener('popstate',fromUrl);addEventListener('hashchange',fromUrl);
 
 /* Загрузка */
 (function(){layout();const B=$('#boot'),h=SCENES.findIndex(c=>'#'+c.id===location.hash),start=i=>{if(B.hidden)return;clearInterval(B.t);removeEventListener('keydown',skip,true);const f=()=>B.hidden=true;if(i<0&&!RM){B.classList.add('gone');setTimeout(f,340)}else f();go(Math.max(0,i),{tr:'none',nohash:i<0})},skip=e=>{e.preventDefault();e.stopPropagation();start(-1)};
